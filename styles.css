@@ -86,3 +86,21 @@ linear-gradient(145deg,#07101d 0%,#0c1730 57%,#143574 100%);box-shadow:var(--sha
 .levelGuide{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 30px}.levelGuide>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:13px}.levelGuide b{font-size:12px}.levelGuide span{font-size:11px;color:#667085}
 .datePackHead{margin-top:30px}
 @media(max-width:900px){.difficultyGrid{grid-template-columns:1fr}.levelGuide{grid-template-columns:1fr}}
+
+
+/* ---------- Stability + in-test Desmos ---------- */
+.resultOverlay{inset:0!important;padding:24px 12px!important;overflow-y:auto!important;align-items:flex-start!important}
+.resultModal{position:relative;margin:auto;max-height:none}
+.resultModalHead{position:sticky;top:-1px;z-index:4;background:#fff;padding:2px 0 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.desmosOfficialBtn{width:100%;margin-top:12px;text-align:center}
+.packDesmosPanel{position:fixed;right:16px;top:84px;bottom:90px;width:min(430px,calc(100vw - 32px));z-index:1260;background:#fff;border:1px solid #dfe5ee;border-radius:20px;padding:17px;box-shadow:0 24px 70px rgba(15,23,42,.22);overflow:auto}
+.packDesmosHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.packDesmosHead b{display:block}.packDesmosHead .small{display:block;margin-top:2px}
+.packDesmosPanel .graphCanvas{height:330px}.desmosTips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.desmosTips b{width:100%;font-size:11px;color:#667085;text-transform:uppercase;letter-spacing:.08em}.desmosTips span{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:7px 8px;border-radius:9px;background:#f2f4f7;color:#344054}
+@media(max-width:650px){
+  .resultOverlay{padding:10px!important}
+  .resultModal{width:100%!important;border-radius:17px;padding:16px}
+  .resultModalHead{top:-1px}
+  .packDesmosPanel{left:8px;right:8px;top:76px;bottom:82px;width:auto;border-radius:16px;padding:13px}
+  .packDesmosPanel .graphCanvas{height:280px}
+  .packRunnerActions{gap:5px}.packRunnerActions .iconBtn{padding:8px 7px;font-size:12px}
+}
