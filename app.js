@@ -40,11 +40,6 @@ function updateProgress(){
 }
 function goLesson(id){showPage('learn');showLesson(id)}
 
-function toggleMobileNav(){
-  const n=$('mobileNav');
-  if(n) n.classList.toggle('hidden');
-}
-
 // Calculator Lab
 let calcExpr='';
 const calcKeys=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','(',')','√','^','π','=','sin(','cos(','tan(','C'];
