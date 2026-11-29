@@ -69,3 +69,20 @@ linear-gradient(145deg,#07101d 0%,#0c1730 57%,#143574 100%);box-shadow:var(--sha
 .packReviewList{display:grid;gap:10px;margin-top:18px;max-height:45vh;overflow:auto;padding-right:3px}.packReviewItem{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff}.packReviewItem.correct{border-color:#b9e2cb;background:#f7fdf9}.packReviewItem.wrong{border-color:#f1c0bd;background:#fffafa}.packReviewHead{display:flex;justify-content:space-between;gap:10px;align-items:center}.packReviewHead span{font-size:12px;font-weight:900}.packReviewItem p{margin:9px 0;color:#344054;font-size:14px;line-height:1.5}.packReviewItem small{display:block;color:#667085;margin-top:4px}.packWhy{margin-top:10px;padding-top:10px;border-top:1px solid rgba(102,112,133,.15);font-size:13px;line-height:1.5;color:#475467}
 @media(max-width:780px){.packGrid{grid-template-columns:1fr}.packQuestionCard{padding:18px}.packRunnerBody{padding:14px 11px 90px}.packRunnerTop{padding:0 10px}.packRunnerTop b{font-size:13px}.packTimer{font-size:16px!important}.packRunnerBottom{padding:0 12px}}
 @media(max-width:980px){.mobileBottom{grid-template-columns:repeat(5,1fr)}}
+
+
+/* ---------- Difficulty Practice ---------- */
+.difficultyIntro{margin:25px 0 14px}.difficultyIntro h3{font-size:28px;letter-spacing:-.045em;margin:0 0 7px}.difficultyIntro p{margin:0;color:var(--muted);line-height:1.55}
+.difficultyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.difficultyCard{background:#fff;border:1px solid var(--line);border-radius:23px;padding:23px;box-shadow:var(--shadow2);position:relative;overflow:hidden}
+.difficultyCard:before{content:"";position:absolute;left:0;right:0;top:0;height:4px}
+.difficultyCard.easy:before{background:#22a06b}.difficultyCard.medium:before{background:#2e6cf6}.difficultyCard.hard:before{background:#d64545}
+.difficultyCard.easy{background:linear-gradient(150deg,#fff,#f5fcf8)}.difficultyCard.medium{background:linear-gradient(150deg,#fff,#f5f8ff)}.difficultyCard.hard{background:linear-gradient(150deg,#fff,#fff7f7)}
+.difficultyTop{display:flex;align-items:center;justify-content:space-between;gap:10px}.difficultyLevel{font-size:11px;font-weight:950;letter-spacing:.11em}.difficultyCard.easy .difficultyLevel{color:#087443}.difficultyCard.medium .difficultyLevel{color:#1d4ed8}.difficultyCard.hard .difficultyLevel{color:#b42318}
+.difficultyHint{font-size:10px;font-weight:900;padding:6px 8px;border-radius:999px;background:#f2f4f7;color:#667085}
+.difficultyCard h3{font-size:24px;letter-spacing:-.04em;margin:15px 0 7px}.difficultyCard>p{margin:0;color:var(--muted);font-size:14px;line-height:1.52}
+.difficultyPreview{display:grid;gap:4px;margin:15px 0;padding:13px;border:1px dashed #d7dfeb;border-radius:13px;background:rgba(255,255,255,.72)}.difficultyPreview b{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#98a2b3}.difficultyPreview span{font-size:13px;color:#344054;font-weight:700}
+.easyBtn{background:#0f8a58;color:#fff}.mediumBtn{background:#2e6cf6;color:#fff}.hardBtn{background:#b42318;color:#fff}
+.levelGuide{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 30px}.levelGuide>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:13px}.levelGuide b{font-size:12px}.levelGuide span{font-size:11px;color:#667085}
+.datePackHead{margin-top:30px}
+@media(max-width:900px){.difficultyGrid{grid-template-columns:1fr}.levelGuide{grid-template-columns:1fr}}
