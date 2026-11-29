@@ -1,5 +1,7 @@
 
 const $=id=>document.getElementById(id);
+function showLayer(id){const el=$(id);if(!el)return;el.hidden=false;el.classList.add('active');}
+function hideLayer(id){const el=$(id);if(!el)return;el.classList.remove('active');el.hidden=true;}
 const lessonKeys=['basics','setup','math','english','desmos','strategy','testday'];
 
 function showPage(id){
@@ -163,7 +165,9 @@ function makeMath(module,hard){
 let state={},timerTick=null;
 function startTest(){
   state={mode:document.querySelector('input[name="mode"]:checked')?.value||'practice',section:'rw',module:1,index:0,questions:makeRW(1,false),answers:{},marked:{},elapsed:0,timeLeft:32*60,rwCorrect:0,rwTotal:0,mathCorrect:0,mathTotal:0};
-  $('exam').classList.add('active');document.body.style.overflow='hidden';startTimer();renderQuestion();
+  ['navigator','review','breakScreen','results'].forEach(hideLayer);
+  $('examTools').classList.remove('open');
+  $('exam').hidden=false;$('exam').classList.add('active');document.body.style.overflow='hidden';startTimer();renderQuestion();
 }
 function moduleSeconds(){return state.section==='rw'?32*60:35*60}
 function startTimer(){
@@ -205,18 +209,18 @@ function toggleMark(){const q=state.questions[state.index];state.marked[q.id]=!s
 function prevQuestion(){if(state.index>0){state.index--;renderQuestion()}}
 function nextQuestion(){if(state.index<state.questions.length-1){state.index++;renderQuestion()}else openReview()}
 function updateAnswered(){const n=state.questions.filter(q=>state.answers[q.id]!==undefined&&state.answers[q.id]!=='').length;$('answeredCount').textContent=n+' of '+state.questions.length+' answered'}
-function toggleNavigator(){$('navigator').classList.toggle('active');renderNavigator()}
+function toggleNavigator(){const el=$('navigator');const opening=el.hidden||!el.classList.contains('active');if(opening){showLayer('navigator');renderNavigator()}else hideLayer('navigator')}
 function renderNavigator(){
   const g=$('navGrid');g.innerHTML='';
   state.questions.forEach((q,i)=>{
     const b=document.createElement('button');b.className='navQ';
     if(state.answers[q.id]!==undefined&&state.answers[q.id]!=='') b.classList.add('answered');
     if(state.marked[q.id]) b.classList.add('marked');
-    b.textContent=i+1;b.onclick=()=>{state.index=i;$('navigator').classList.remove('active');renderQuestion();};g.appendChild(b);
+    b.textContent=i+1;b.onclick=()=>{state.index=i;hideLayer('navigator');renderQuestion();};g.appendChild(b);
   });
 }
-function openReview(){$('navigator').classList.remove('active');$('review').classList.add('active');renderReview()}
-function closeReview(){$('review').classList.remove('active')}
+function openReview(){hideLayer('navigator');showLayer('review');renderReview()}
+function closeReview(){hideLayer('review')}
 function renderReview(){
   const g=$('reviewGrid');g.innerHTML='';
   state.questions.forEach((q,i)=>{
@@ -241,20 +245,20 @@ function submitModule(){
     const hard=g.correct/g.total>=.70;state.module=2;state.index=0;state.elapsed=0;state.timeLeft=moduleSeconds();
     state.questions=state.section==='rw'?makeRW(2,hard):makeMath(2,hard);startTimer();renderQuestion();return;
   }
-  if(state.section==='rw'){$('exam').classList.remove('active');$('breakScreen').classList.add('active');}
+  if(state.section==='rw'){$('exam').classList.remove('active');$('exam').hidden=true;showLayer('breakScreen');}
   else finishTest();
 }
-function continueMath(){$('breakScreen').classList.remove('active');state.section='math';state.module=1;state.index=0;state.elapsed=0;state.timeLeft=35*60;state.questions=makeMath(1,false);$('exam').classList.add('active');startTimer();renderQuestion()}
+function continueMath(){hideLayer('breakScreen');state.section='math';state.module=1;state.index=0;state.elapsed=0;state.timeLeft=35*60;state.questions=makeMath(1,false);$('exam').hidden=false;$('exam').classList.add('active');startTimer();renderQuestion()}
 function finishTest(){
-  clearInterval(timerTick);$('exam').classList.remove('active');
+  clearInterval(timerTick);$('exam').classList.remove('active');$('exam').hidden=true;$('examTools').classList.remove('open');
   const rp=state.rwCorrect/Math.max(1,state.rwTotal),mp=state.mathCorrect/Math.max(1,state.mathTotal);
   const rw=Math.round((200+600*rp)/10)*10,math=Math.round((200+600*mp)/10)*10;
   $('totalScore').textContent=rw+math;$('rwScore').textContent=rw;$('mathScore').textContent=math;
   $('rwRaw').textContent=state.rwCorrect+'/'+state.rwTotal+' correct';$('mathRaw').textContent=state.mathCorrect+'/'+state.mathTotal+' correct';
   $('accuracy').textContent=Math.round((state.rwCorrect+state.mathCorrect)/(state.rwTotal+state.mathTotal)*100)+'%';
-  $('results').classList.add('active');
+  showLayer('results');document.body.style.overflow='hidden';
 }
-function finishHome(){$('results').classList.remove('active');document.body.style.overflow='';showPage('home')}
+function finishHome(){hideLayer('results');document.body.style.overflow='';showPage('home')}
 function toggleExamTools(){$('examTools').classList.toggle('open')}
 function showExamTool(id){
   document.querySelectorAll('.examToolPane').forEach(x=>x.classList.remove('active'));$('examTool-'+id).classList.add('active');
@@ -431,6 +435,7 @@ let packState=null,packTick=null;
 
 function startPack(id){
   const pack=packData[id];if(!pack)return;
+  hideLayer('packResults');if($('packDesmosPanel'))$('packDesmosPanel').hidden=true;
   packState={id,title:pack.title,questions:pack.questions,index:0,answers:{},time:(pack.minutes||18)*60,level:pack.level||'mixed'};
   $('packTitle').textContent=pack.title;$('packRunner').hidden=false;$('packRunner').classList.add('active');document.body.style.overflow='hidden';
   clearInterval(packTick);updatePackTimer();packTick=setInterval(()=>{packState.time--;updatePackTimer();if(packState.time<=0){finishPack();}},1000);
@@ -464,7 +469,8 @@ function savePackSpr(){packState.answers[packState.index]=$('packSprInput').valu
 function renderPackProgressOnly(){const n=Object.values(packState.answers).filter(v=>v!==undefined&&v!=='').length;$('packProgress').textContent=n+' / '+packState.questions.length+' answered'}
 function prevPackQuestion(){if(packState&&packState.index>0){packState.index--;renderPackQuestion()}}
 function nextPackQuestion(){if(!packState)return;if(packState.index<packState.questions.length-1){packState.index++;renderPackQuestion()}else finishPack()}
-function exitPack(){clearInterval(packTick);$('packRunner').classList.remove('active');$('packRunner').hidden=true;document.body.style.overflow='';packState=null}
+function togglePackDesmos(){const p=$('packDesmosPanel');if(!p)return;p.hidden=!p.hidden;if(!p.hidden)setTimeout(()=>plotGraph('packGraphCanvas','packGraphExpr'),30)}
+function exitPack(){clearInterval(packTick);$('packRunner').classList.remove('active');$('packRunner').hidden=true;if($('packDesmosPanel'))$('packDesmosPanel').hidden=true;document.body.style.overflow='';packState=null}
 function finishPack(){
   if(!packState)return;clearInterval(packTick);
   let rwC=0,rwT=0,mC=0,mT=0,correct=0;
@@ -472,7 +478,7 @@ function finishPack(){
     const val=packState.answers[i];const ok=q.t==='spr'?String(val??'').trim()===String(q.at).trim():val===q.a;
     if(q.s==='R&W'){rwT++;if(ok)rwC++;}else{mT++;if(ok)mC++;}if(ok)correct++;
   });
-  $('packRunner').classList.remove('active');$('packRunner').hidden=true;$('packResults').hidden=false;$('packResults').classList.add('active');
+  $('packRunner').classList.remove('active');$('packRunner').hidden=true;if($('packDesmosPanel'))$('packDesmosPanel').hidden=true;showLayer('packResults');
   $('packScore').textContent=correct+' / '+packState.questions.length;
   $('packResultTitle').textContent=packState.title;$('packRW').textContent=rwC+' / '+rwT;$('packMath').textContent=mC+' / '+mT;
   $('packAccuracy').textContent=Math.round(correct/packState.questions.length*100)+'%';
@@ -488,4 +494,4 @@ function finishPack(){
     list.appendChild(d);
   });
 }
-function closePackResults(){$('packResults').classList.remove('active');$('packResults').hidden=true;document.body.style.overflow='';showPage('packs');packState=null}
+function closePackResults(){hideLayer('packResults');document.body.style.overflow='';showPage('packs');packState=null}
