@@ -277,8 +277,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 const packData={
   easyPractice:{
     title:'Easy SAT Practice',
-    subtitle:'Foundation • 12 questions • 15 minutes',
-    minutes:15,
+    subtitle:'Foundation • 18 questions • 22 minutes',
+    minutes:22,
     level:'easy',
     questions:[
       {s:'R&W',d:'Craft & Structure',p:'Because clean drinking water was scarce in the region, residents carefully limited how much they used each day.',q:'As used in the text, “scarce” most nearly means:',c:['expensive','limited','polluted','unnecessary'],a:1,e:'“Scarce” means limited or not available in large amounts.'},
@@ -292,13 +292,19 @@ const packData={
       {s:'Math',d:'Algebra',q:'What is the slope of the line y = 2x + 5?',c:['2','5','−2','−5'],a:0,e:'In y=mx+b, m is the slope. Here m=2.'},
       {s:'Math',d:'Geometry',q:'A triangle has base 10 and height 6. What is its area?',c:['16','30','60','120'],a:1,e:'Area = 1/2 × base × height = 1/2 × 10 × 6 = 30.'},
       {s:'Math',d:'Problem-Solving & Data Analysis',q:'Three notebooks cost $12. At the same rate, how much does one notebook cost?',c:['$3','$4','$6','$9'],a:1,e:'12 ÷ 3 = 4 dollars per notebook.'},
-      {s:'Math',d:'Algebra',q:'Solve 7x = 56. Enter x.',t:'spr',at:'8',e:'Divide both sides by 7: x=8.'}
+      {s:'Math',d:'Algebra',q:'Solve 7x = 56. Enter x.',t:'spr',at:'8',e:'Divide both sides by 7: x=8.'},
+      {s:'R&W',d:'Information & Ideas',p:'A neighborhood planted 120 new trees. Two years later, summer shade coverage had increased in several streets.',q:'Which conclusion is best supported?',c:['The new trees may have increased shade coverage.','Every street became cooler by the same amount.','All trees survived for two years.','The neighborhood removed old trees.'],a:0,e:'The passage supports a cautious link between the tree planting and increased shade.'},
+      {s:'R&W',d:'Craft & Structure',p:'The teacher described the instructions as concise because they included only the most necessary information.',q:'As used in the text, “concise” most nearly means:',c:['brief','confusing','detailed','incorrect'],a:0,e:'Concise means brief and clear without unnecessary detail.'},
+      {s:'R&W',d:'Standard English Conventions',p:'Lena packed a notebook, two pencils ____ a calculator.',q:'Which choice correctly completes the list?',c:['and','and,','; and',': and'],a:0,e:'A simple list uses “and” before the final item.'},
+      {s:'Math',d:'Algebra',q:'If y = 4x + 1, what is y when x = 3?',c:['10','12','13','15'],a:2,e:'4(3)+1=13.'},
+      {s:'Math',d:'Geometry',q:'A rectangle has length 9 and width 5. What is its perimeter?',c:['14','28','45','50'],a:1,e:'Perimeter = 2(9+5)=28.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A class has 30 students, and 18 are present. What percent are present?',t:'spr',at:'60',e:'18/30=0.60, so 60% are present.'}
     ]
   },
   mediumPractice:{
     title:'Medium SAT Practice',
-    subtitle:'SAT Level • 12 questions • 18 minutes',
-    minutes:18,
+    subtitle:'SAT Level • 18 questions • 27 minutes',
+    minutes:27,
     level:'medium',
     questions:[
       {s:'R&W',d:'Information & Ideas',p:'Researchers tested two study methods. Students using spaced review remembered more terms after three weeks than students who studied the same terms in a single session.',q:'Which inference is best supported?',c:['Spaced review may improve long-term retention.','Single-session study never works.','All students should study exactly three weeks.','The spaced-review group studied fewer terms.'],a:0,e:'The evidence supports a cautious conclusion that spaced review may help retention over time.'},
@@ -312,13 +318,19 @@ const packData={
       {s:'Math',d:'Problem-Solving & Data Analysis',q:'A value increases from 80 to 100. What is the percent increase?',c:['20%','25%','30%','40%'],a:1,e:'Increase=20. 20/80=0.25, so the percent increase is 25%.'},
       {s:'Math',d:'Problem-Solving & Data Analysis',q:'A population of 200 increases by 5% in one year. What is the new population?',c:['205','210','215','220'],a:1,e:'5% of 200 is 10, so the new population is 210.'},
       {s:'Math',d:'Geometry',q:'Two similar triangles have corresponding side lengths 4 and 10. If another side of the smaller triangle is 6, what is the corresponding side of the larger triangle?',c:['12','15','16','18'],a:1,e:'Scale factor=10/4=2.5. Then 6×2.5=15.'},
-      {s:'Math',d:'Algebra',q:'Solve 2(x − 3) + 5 = 17. Enter x.',t:'spr',at:'9',e:'2x−6+5=17 → 2x−1=17 → 2x=18 → x=9.'}
+      {s:'Math',d:'Algebra',q:'Solve 2(x − 3) + 5 = 17. Enter x.',t:'spr',at:'9',e:'2x−6+5=17 → 2x−1=17 → 2x=18 → x=9.'},
+      {s:'R&W',d:'Information & Ideas',p:'A study found that students who reviewed material in several shorter sessions scored higher on average than students who studied for one long session.',q:'Which conclusion is best supported?',c:['Multiple shorter review sessions may be associated with better performance.','One long session always causes low scores.','The two groups studied different subjects.','All students should study for the same amount of time.'],a:0,e:'The safest conclusion is an association between spaced review and higher average performance.'},
+      {s:'R&W',d:'Craft & Structure',p:'The author describes the new software as robust, noting that it continued to work reliably under heavy demand.',q:'As used in the text, “robust” most nearly means:',c:['expensive','reliable','temporary','complex'],a:1,e:'The context explains that the software remains reliable under heavy demand.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The project was completed on time ____ the team had faced several delays earlier in the month.',q:'Which choice best completes the sentence?',c:['although','because','therefore','for example'],a:0,e:'“Although” correctly signals contrast between delays and on-time completion.'},
+      {s:'Math',d:'Advanced Math',q:'If x² + 6x + 9 = 0, what is x?',c:['−9','−6','−3','3'],a:2,e:'x²+6x+9=(x+3)², so x=−3.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A car travels 180 miles in 3 hours at a constant rate. How far will it travel in 5 hours?',c:['240','270','300','360'],a:2,e:'Rate=180/3=60 miles per hour. In 5 hours: 60×5=300.'},
+      {s:'Math',d:'Geometry',q:'A right triangle has hypotenuse 13 and one leg 5. What is the other leg?',t:'spr',at:'12',e:'Using a²+b²=c²: 5²+b²=13² → b²=144 → b=12.'}
     ]
   },
   hardPractice:{
     title:'Hard SAT Practice',
-    subtitle:'Challenge • 12 questions • 22 minutes',
-    minutes:22,
+    subtitle:'Challenge • 18 questions • 33 minutes',
+    minutes:33,
     level:'hard',
     questions:[
       {s:'R&W',d:'Craft & Structure',p:'Although the report praised the program’s early results, its conclusion was qualified: the authors noted that the sample was small and that longer-term data were unavailable.',q:'As used in the text, “qualified” most nearly means:',c:['made less absolute by limitations','certified as correct','made more enthusiastic','rewritten in simpler language'],a:0,e:'Here “qualified” means the conclusion was limited or made less absolute by caveats.'},
@@ -332,7 +344,13 @@ const packData={
       {s:'Math',d:'Problem-Solving & Data Analysis',q:'A quantity is modeled by P(t)=500(1.08)^t, where t is years. What is P(2)?',c:['540','580','583.2','608'],a:2,e:'500(1.08)²=500(1.1664)=583.2.'},
       {s:'Math',d:'Geometry',q:'The equation (x − 3)² + (y + 2)² = 49 represents a circle. What is its radius?',c:['3','7','14','49'],a:1,e:'Circle form is (x−h)²+(y−k)²=r². Here r²=49, so r=7.'},
       {s:'Math',d:'Advanced Math',q:'If f(x)=2x+3 and g(x)=x², what is g(f(2))?',c:['25','35','49','64'],a:2,e:'f(2)=7, then g(7)=7²=49.'},
-      {s:'Math',d:'Algebra',q:'If 3/(x − 1) = 6 and x ≠ 1, what is x? Enter your answer.',t:'spr',at:'1.5',e:'3=6(x−1) → 0.5=x−1 → x=1.5.'}
+      {s:'Math',d:'Algebra',q:'If 3/(x − 1) = 6 and x ≠ 1, what is x? Enter your answer.',t:'spr',at:'1.5',e:'3=6(x−1) → 0.5=x−1 → x=1.5.'},
+      {s:'R&W',d:'Information & Ideas',p:'One experiment found a strong effect, but a later replication with a larger and more diverse sample found a much smaller effect.',q:'Which interpretation is most reasonable?',c:['The original effect may have been overestimated.','The replication proves the original study was fraudulent.','Larger samples always produce smaller effects.','The two studies must have measured different variables.'],a:0,e:'A smaller effect in a larger replication can reasonably suggest the original estimate was too large, without implying misconduct.'},
+      {s:'R&W',d:'Craft & Structure',p:'The historian characterizes the reform as incremental rather than revolutionary.',q:'What contrast does “incremental” establish?',c:['Gradual change versus sudden change','Economic change versus social change','Successful change versus failed change','Legal change versus illegal change'],a:0,e:'Incremental change happens gradually in small steps, unlike revolutionary change.'},
+      {s:'R&W',d:'Expression of Ideas',p:'Notes: • A 2010 sensor recorded data every 10 minutes. • A 2025 sensor recorded data every 10 seconds. • The student wants to emphasize improved temporal resolution.',q:'Which sentence best accomplishes the goal?',c:['The 2025 sensor collected measurements far more frequently than the 2010 sensor, providing much finer temporal resolution.','Both sensors recorded data.','The 2010 sensor was used before the 2025 sensor.','Sensors can measure many things.'],a:0,e:'Choice A directly connects the higher measurement frequency to improved temporal resolution.'},
+      {s:'Math',d:'Advanced Math',q:'For what value of k does x² + kx + 9 = 0 have exactly one real solution, assuming k is positive?',c:['3','6','9','18'],a:1,e:'Exactly one real solution means discriminant=0: k²−36=0. With k positive, k=6.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A population grows by 12% and then decreases by 12%. Compared with the original population, the final population is:',c:['the same','1.44% lower','12% lower','24% lower'],a:1,e:'1.12×0.88=0.9856, so the final value is 98.56% of the original, or 1.44% lower.'},
+      {s:'Math',d:'Advanced Math',q:'If f(x)=x²−2x and f(a)=15, with a>0, what is a?',t:'spr',at:'5',e:'a²−2a=15 → a²−2a−15=0 → (a−5)(a+3)=0. Since a>0, a=5.'}
     ]
   },
   archive2025:{
