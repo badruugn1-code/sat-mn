@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="Монгол хэл дээр SAT-ийг 0-ээс сурах: SAT Basics, Math, Reading & Writing, Desmos, timed mock test.">
 <title>SAT MASTER Mongolia — 0-ээс SAT хүртэл</title>
-<link rel="stylesheet" href="styles.css?v=20261129-6">
+<link rel="stylesheet" href="styles.css?v=20261129-7">
 </head>
 <body>
 <header class="sitebar">
@@ -19,7 +19,15 @@
     <button data-page="packs" onclick="showPage('packs')">Test Packs</button>
     <button data-page="resources" onclick="showPage('resources')">Resources</button>
   </nav>
-  <div class="headerAction"><span class="scorePill">0 → 1600</span></div>
+  <div class="headerAction">
+    <span class="scorePill">0 → 1600</span>
+    <button class="authLoginBtn" id="authLoginBtn" onclick="openAuth()">Нэвтрэх</button>
+    <div class="authUserBox" id="authUserBox" hidden>
+      <button class="authUserMain" onclick="openAccountPage()"><span id="authUserName">User</span><span class="authRoleBadge student" id="authRoleBadge">STUDENT</span></button>
+      <button class="authTeacherBtn" id="teacherDashboardBtn" hidden onclick="openTeacherPage()">Багш</button>
+      <button class="authLogoutBtn" onclick="logoutSatMaster()" title="Гарах">↗</button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -427,6 +435,35 @@
     </div>
   </section>
 </section>
+
+<section id="account" class="page">
+  <div class="sectionHead">
+    <div><span class="sectionLabel">Student account</span><h2 id="accountWelcome">Миний SAT</h2></div>
+    <p>Нэвтэрсэн үед өгсөн Test Pack болон Mock SAT-ийн result энд автоматаар хадгалагдана.</p>
+  </div>
+  <div class="accountHero">
+    <div><span class="eyebrow">MY PROGRESS</span><h3>Өөрийн өсөлтөө нэг дор хар.</h3><p>Easy → Medium → Hard болон Mock SAT-ийн score history энд цугларна.</p></div>
+    <button class="btn blue" onclick="showPage('packs')">Practice хийх →</button>
+  </div>
+  <div id="accountResults" class="accountResults"><div class="emptyState">Нэвтэрсний дараа result энд гарна.</div></div>
+</section>
+
+<section id="teacher" class="page">
+  <div class="sectionHead">
+    <div><span class="sectionLabel">Teacher dashboard</span><h2>Сурагчдын явц.</h2></div>
+    <p>Teacher эрхтэй account л энэ хэсгийн бүх сурагчийн test result-ийг харах боломжтой.</p>
+  </div>
+  <div class="teacherSummary">
+    <div class="teacherSummaryCard"><span>Students</span><b id="teacherStudentCount">0</b></div>
+    <div class="teacherSummaryCard"><span>Access</span><b>Teacher</b></div>
+    <div class="teacherSummaryCard"><span>Data</span><b>Secure</b></div>
+  </div>
+  <div class="teacherGrid">
+    <section class="teacherPanel"><div class="teacherPanelHead"><h3>Сурагчид</h3><span>Latest activity</span></div><div id="teacherStudents"><div class="emptyState">Student account одоогоор алга.</div></div></section>
+    <section class="teacherPanel"><div class="teacherPanelHead"><h3>Сүүлийн тестүүд</h3><span>Recent results</span></div><div id="teacherResults"><div class="emptyState">Test result одоогоор алга.</div></div></section>
+  </div>
+</section>
+
 <section id="resources" class="page">
   <div class="sectionHead"><div><span class="sectionLabel">Official Resources</span><h2>Эдгээрийг bookmark хийгээрэй.</h2></div><p>Official practice болон test setup хийхдээ эх сурвалжаа College Board-аас шалга.</p></div>
   <div class="resourceGrid">
@@ -536,6 +573,22 @@
     <div class="heroActions"><button class="btn light" onclick="closePackResults()">Packs руу буцах</button></div>
   </div>
 </div>
-<script src="app.js?v=20261129-6"></script>
+
+<div class="authOverlay" id="authOverlay" hidden>
+  <div class="authModal">
+    <div class="authModalHead">
+      <div><span class="lessonChip">SAT MASTER ACCOUNT</span><h2>Нэвтрэх</h2><p>Student болон Teacher account ижил login-оор орно. Эрхийг систем автоматаар танина.</p></div>
+      <button class="iconBtn" onclick="closeAuth()">✕</button>
+    </div>
+    <label class="authField"><span>Нэвтрэх нэр</span><input id="loginUsername" autocomplete="username" placeholder="username"></label>
+    <label class="authField"><span>Нууц үг</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+    <div class="authError" id="loginError"></div>
+    <button class="btn blue authSubmit" id="loginSubmit" onclick="loginSatMaster()">Нэвтрэх</button>
+    <div class="authHelp"><b>Account төрөл</b><span>Student — өөрийн progress/result</span><span>Teacher — сурагчдын dashboard</span><small>Public sign-up байхгүй. Account-ыг админ үүсгэнэ.</small></div>
+  </div>
+</div>
+
+<script src="app.js?v=20261129-7"></script>
+<script src="auth.js?v=20261129-1"></script>
 </body>
 </html>
