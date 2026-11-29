@@ -275,6 +275,66 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 // ---------- Date-based SAT Test Packs ----------
 const packData={
+  easyPractice:{
+    title:'Easy SAT Practice',
+    subtitle:'Foundation • 12 questions • 15 minutes',
+    minutes:15,
+    level:'easy',
+    questions:[
+      {s:'R&W',d:'Craft & Structure',p:'Because clean drinking water was scarce in the region, residents carefully limited how much they used each day.',q:'As used in the text, “scarce” most nearly means:',c:['expensive','limited','polluted','unnecessary'],a:1,e:'“Scarce” means limited or not available in large amounts.'},
+      {s:'R&W',d:'Information & Ideas',p:'A school added more tables to its cafeteria. After the change, more students were able to sit during lunch.',q:'Which conclusion is best supported?',c:['The additional tables increased available seating.','Students stopped eating lunch.','The cafeteria became smaller.','Every student preferred the new tables.'],a:0,e:'The text directly connects more tables with more students being able to sit.'},
+      {s:'R&W',d:'Expression of Ideas',p:'Nara practiced typing for twenty minutes each day. ____ her typing speed increased over the next month.',q:'Which transition best completes the text?',c:['As a result,','In contrast,','For example,','Meanwhile,'],a:0,e:'The increased speed is a result of the daily practice.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The group of students ____ ready to begin the experiment.',q:'Which choice completes the sentence correctly?',c:['are','were','is','be'],a:2,e:'The subject is “group,” which is singular, so “is” is correct.'},
+      {s:'R&W',d:'Standard English Conventions',p:'After the rain stopped ____ the players returned to the field.',q:'Which punctuation correctly completes the sentence?',c:['stopped,','stopped;','stopped:','stopped'],a:0,e:'An introductory dependent clause is followed by a comma.'},
+      {s:'R&W',d:'Expression of Ideas',p:'Notes: • The library opened in 1924. • It still serves the community today.',q:'Which sentence best uses the notes?',c:['The library, which opened in 1924, continues to serve the community today.','Libraries contain books.','The community was founded in 1924.','The library closed many years ago.'],a:0,e:'Choice A accurately combines both notes into one clear sentence.'},
+      {s:'Math',d:'Algebra',q:'If 3x + 2 = 14, what is x?',c:['3','4','5','6'],a:1,e:'3x=12, so x=4.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'What is 20% of 150?',c:['20','25','30','35'],a:2,e:'0.20 × 150 = 30.'},
+      {s:'Math',d:'Algebra',q:'What is the slope of the line y = 2x + 5?',c:['2','5','−2','−5'],a:0,e:'In y=mx+b, m is the slope. Here m=2.'},
+      {s:'Math',d:'Geometry',q:'A triangle has base 10 and height 6. What is its area?',c:['16','30','60','120'],a:1,e:'Area = 1/2 × base × height = 1/2 × 10 × 6 = 30.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'Three notebooks cost $12. At the same rate, how much does one notebook cost?',c:['$3','$4','$6','$9'],a:1,e:'12 ÷ 3 = 4 dollars per notebook.'},
+      {s:'Math',d:'Algebra',q:'Solve 7x = 56. Enter x.',t:'spr',at:'8',e:'Divide both sides by 7: x=8.'}
+    ]
+  },
+  mediumPractice:{
+    title:'Medium SAT Practice',
+    subtitle:'SAT Level • 12 questions • 18 minutes',
+    minutes:18,
+    level:'medium',
+    questions:[
+      {s:'R&W',d:'Information & Ideas',p:'Researchers tested two study methods. Students using spaced review remembered more terms after three weeks than students who studied the same terms in a single session.',q:'Which inference is best supported?',c:['Spaced review may improve long-term retention.','Single-session study never works.','All students should study exactly three weeks.','The spaced-review group studied fewer terms.'],a:0,e:'The evidence supports a cautious conclusion that spaced review may help retention over time.'},
+      {s:'R&W',d:'Craft & Structure',p:'The new cooling system was designed to mitigate the risk of overheating during long periods of operation.',q:'As used in the text, “mitigate” most nearly means:',c:['measure','increase','reduce','predict'],a:2,e:'To mitigate a risk means to reduce its severity or likelihood.'},
+      {s:'R&W',d:'Expression of Ideas',p:'The first prototype was inexpensive to produce. ____ it was too fragile for repeated use.',q:'Which transition best completes the text?',c:['Similarly,','However,','Therefore,','For example,'],a:1,e:'The second sentence contrasts with the positive point in the first.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The first trial failed to produce a clear pattern ____ the second trial produced consistent results.',q:'Which choice correctly completes the sentence?',c:[', however,','; however,',': however,',' however'],a:1,e:'Two independent clauses can be joined by a semicolon before “however,” followed by a comma.'},
+      {s:'R&W',d:'Expression of Ideas',p:'Notes: • The species lives in deserts, grasslands, and coastal areas. • The student wants to emphasize the species’ adaptability.',q:'Which sentence best accomplishes the goal?',c:['The species lives in several very different habitats, demonstrating its adaptability.','Deserts are dry places.','Grasslands contain many grasses.','Coastal areas are close to oceans.'],a:0,e:'Choice A uses all the relevant notes to emphasize adaptability.'},
+      {s:'R&W',d:'Information & Ideas',p:'A graph shows average battery life increasing from 9 hours for Model A to 12 hours for Model B.',q:'Which claim is most directly supported?',c:['Model B had 3 more hours of average battery life than Model A.','Model B cost less than Model A.','Model A charged faster.','Both models lasted the same amount of time.'],a:0,e:'12−9=3 hours; the other claims are not shown by the data.'},
+      {s:'Math',d:'Algebra',q:'The lines y = 2x + 1 and y = −x + 10 intersect at a point. What is the x-coordinate of that point?',c:['2','3','4','5'],a:1,e:'Set 2x+1=−x+10. Then 3x=9, so x=3.'},
+      {s:'Math',d:'Advanced Math',q:'What are the solutions to x² − 9x + 20 = 0?',c:['4 and 5','−4 and −5','2 and 10','1 and 20'],a:0,e:'x²−9x+20=(x−4)(x−5), so x=4 or x=5.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A value increases from 80 to 100. What is the percent increase?',c:['20%','25%','30%','40%'],a:1,e:'Increase=20. 20/80=0.25, so the percent increase is 25%.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A population of 200 increases by 5% in one year. What is the new population?',c:['205','210','215','220'],a:1,e:'5% of 200 is 10, so the new population is 210.'},
+      {s:'Math',d:'Geometry',q:'Two similar triangles have corresponding side lengths 4 and 10. If another side of the smaller triangle is 6, what is the corresponding side of the larger triangle?',c:['12','15','16','18'],a:1,e:'Scale factor=10/4=2.5. Then 6×2.5=15.'},
+      {s:'Math',d:'Algebra',q:'Solve 2(x − 3) + 5 = 17. Enter x.',t:'spr',at:'9',e:'2x−6+5=17 → 2x−1=17 → 2x=18 → x=9.'}
+    ]
+  },
+  hardPractice:{
+    title:'Hard SAT Practice',
+    subtitle:'Challenge • 12 questions • 22 minutes',
+    minutes:22,
+    level:'hard',
+    questions:[
+      {s:'R&W',d:'Craft & Structure',p:'Although the report praised the program’s early results, its conclusion was qualified: the authors noted that the sample was small and that longer-term data were unavailable.',q:'As used in the text, “qualified” most nearly means:',c:['made less absolute by limitations','certified as correct','made more enthusiastic','rewritten in simpler language'],a:0,e:'Here “qualified” means the conclusion was limited or made less absolute by caveats.'},
+      {s:'R&W',d:'Information & Ideas',p:'Study 1 found that participants who walked before a task performed better on average. Study 2 found no performance difference but used a much smaller sample.',q:'Which statement best integrates the findings?',c:['The studies provide mixed evidence, and the smaller sample in Study 2 may limit how confidently its result can be generalized.','Both studies prove walking always improves performance.','Study 2 disproves Study 1 completely.','Sample size is irrelevant when studies disagree.'],a:0,e:'The best synthesis acknowledges the conflicting findings and the sample-size limitation without overstating either study.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The committee considered three options: expanding the current building, moving to a larger site, and ____ a second location.',q:'Which choice completes the sentence so that the items are parallel?',c:['to open','opening','opened','it would open'],a:1,e:'The list uses gerunds: expanding, moving, and opening.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The device performed well in laboratory tests ____ whether it will remain reliable under extreme field conditions is still uncertain.',q:'Which choice correctly completes the sentence?',c:[', however,','; however,',', although',': however'],a:1,e:'The sentence contains two independent clauses. “; however,” correctly joins them.'},
+      {s:'R&W',d:'Expression of Ideas',p:'Notes: • The 1998 telescope survey covered 12 square degrees. • A 2024 survey covered the same region at much higher resolution. • The student wants to emphasize technological improvement rather than area covered.',q:'Which sentence best uses the notes?',c:['Although both surveys covered the same region, the 2024 survey produced much higher-resolution observations, highlighting advances in telescope technology.','The 1998 survey covered 12 square degrees.','Both surveys examined the same region.','The 2024 survey took place after the 1998 survey.'],a:0,e:'Choice A directly uses the unchanged area to highlight the improvement in resolution and technology.'},
+      {s:'R&W',d:'Information & Ideas',p:'A company reports that defects fell from 4.0% to 2.8% after a process change. Production volume also increased by 30% during the same period.',q:'Which claim is most defensible?',c:['The defect rate decreased after the process change, but the data alone do not establish that the process change caused the decrease.','The process change definitely caused all of the decrease.','The number of defective items must have decreased by 30%.','Production volume and defect rate are identical measures.'],a:0,e:'The data show a lower defect rate, but observational before/after data alone do not prove causation.'},
+      {s:'Math',d:'Advanced Math',q:'For positive k, the equation x² − kx + 16 = 0 has exactly one real solution. What is k?',c:['4','8','16','32'],a:1,e:'Exactly one real solution means discriminant=0: k²−64=0. Since k is positive, k=8.'},
+      {s:'Math',d:'Advanced Math',q:'The graphs y = x² − 5x + 4 and y = 0 intersect at two points. What is the sum of the x-coordinates of those points?',c:['1','4','5','9'],a:2,e:'x²−5x+4=(x−1)(x−4), so the roots are 1 and 4; their sum is 5.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A quantity is modeled by P(t)=500(1.08)^t, where t is years. What is P(2)?',c:['540','580','583.2','608'],a:2,e:'500(1.08)²=500(1.1664)=583.2.'},
+      {s:'Math',d:'Geometry',q:'The equation (x − 3)² + (y + 2)² = 49 represents a circle. What is its radius?',c:['3','7','14','49'],a:1,e:'Circle form is (x−h)²+(y−k)²=r². Here r²=49, so r=7.'},
+      {s:'Math',d:'Advanced Math',q:'If f(x)=2x+3 and g(x)=x², what is g(f(2))?',c:['25','35','49','64'],a:2,e:'f(2)=7, then g(7)=7²=49.'},
+      {s:'Math',d:'Algebra',q:'If 3/(x − 1) = 6 and x ≠ 1, what is x? Enter your answer.',t:'spr',at:'1.5',e:'3=6(x−1) → 0.5=x−1 → x=1.5.'}
+    ]
+  },
   archive2025:{
     title:'2025 Digital SAT Review',
     subtitle:'Archive-style practice • 12 questions • 18 minutes',
@@ -353,7 +413,7 @@ let packState=null,packTick=null;
 
 function startPack(id){
   const pack=packData[id];if(!pack)return;
-  packState={id,title:pack.title,questions:pack.questions,index:0,answers:{},time:18*60};
+  packState={id,title:pack.title,questions:pack.questions,index:0,answers:{},time:(pack.minutes||18)*60,level:pack.level||'mixed'};
   $('packTitle').textContent=pack.title;$('packRunner').hidden=false;$('packRunner').classList.add('active');document.body.style.overflow='hidden';
   clearInterval(packTick);updatePackTimer();packTick=setInterval(()=>{packState.time--;updatePackTimer();if(packState.time<=0){finishPack();}},1000);
   renderPackQuestion();
