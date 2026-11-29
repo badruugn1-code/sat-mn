@@ -23,6 +23,7 @@ function completeLesson(key){
   document.querySelectorAll('[data-complete="'+key+'"]').forEach(b=>{
     b.classList.add('done'); b.textContent='✓ Дууссан';
   });
+  if(typeof syncLearningProgress==='function') syncLearningProgress();
 }
 function updateProgress(){
   const done=lessonKeys.filter(k=>localStorage.getItem('sat_lesson_'+k)==='1').length;
@@ -250,7 +251,19 @@ function finishTest(){
   const rw=Math.round((200+600*rp)/10)*10,math=Math.round((200+600*mp)/10)*10;
   $('totalScore').textContent=rw+math;$('rwScore').textContent=rw;$('mathScore').textContent=math;
   $('rwRaw').textContent=state.rwCorrect+'/'+state.rwTotal+' correct';$('mathRaw').textContent=state.mathCorrect+'/'+state.mathTotal+' correct';
-  $('accuracy').textContent=Math.round((state.rwCorrect+state.mathCorrect)/(state.rwTotal+state.mathTotal)*100)+'%';
+  const overallAccuracy=Math.round((state.rwCorrect+state.mathCorrect)/(state.rwTotal+state.mathTotal)*100);
+  $('accuracy').textContent=overallAccuracy+'%';
+  if(typeof saveTestResult==='function') saveTestResult({
+    test_key:'mock_sat',
+    test_title:'Mock SAT',
+    difficulty:'adaptive',
+    rw_correct:state.rwCorrect,
+    rw_total:state.rwTotal,
+    math_correct:state.mathCorrect,
+    math_total:state.mathTotal,
+    estimated_score:rw+math,
+    accuracy:overallAccuracy
+  });
   showLayer('results');document.body.style.overflow='hidden';
 }
 function finishHome(){hideLayer('results');document.body.style.overflow='';showPage('home')}
@@ -476,7 +489,19 @@ function finishPack(){
   $('packRunner').classList.remove('active');$('packRunner').hidden=true;if($('packDesmosPanel'))$('packDesmosPanel').hidden=true;showLayer('packResults');
   $('packScore').textContent=correct+' / '+packState.questions.length;
   $('packResultTitle').textContent=packState.title;$('packRW').textContent=rwC+' / '+rwT;$('packMath').textContent=mC+' / '+mT;
-  $('packAccuracy').textContent=Math.round(correct/packState.questions.length*100)+'%';
+  const packAccuracy=Math.round(correct/packState.questions.length*100);
+  $('packAccuracy').textContent=packAccuracy+'%';
+  if(typeof saveTestResult==='function') saveTestResult({
+    test_key:packState.id,
+    test_title:packState.title,
+    difficulty:packState.level,
+    rw_correct:rwC,
+    rw_total:rwT,
+    math_correct:mC,
+    math_total:mT,
+    estimated_score:null,
+    accuracy:packAccuracy
+  });
   const list=$('packReviewList');list.innerHTML='';
   packState.questions.forEach((q,i)=>{
     const val=packState.answers[i];const ok=q.t==='spr'?String(val??'').trim()===String(q.at).trim():val===q.a;
