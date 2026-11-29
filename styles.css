@@ -104,3 +104,27 @@ linear-gradient(145deg,#07101d 0%,#0c1730 57%,#143574 100%);box-shadow:var(--sha
   .packDesmosPanel .graphCanvas{height:280px}
   .packRunnerActions{gap:5px}.packRunnerActions .iconBtn{padding:8px 7px;font-size:12px}
 }
+
+
+/* ---------- Auth + Student / Teacher dashboards ---------- */
+.authLoginBtn{border:1px solid var(--line);background:#fff;color:#172033;border-radius:12px;padding:9px 13px;font-weight:900}
+.authUserBox{display:flex;align-items:center;gap:6px}
+.authUserMain{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 10px;font-weight:850;color:#172033}
+.authRoleBadge{font-size:9px;font-weight:950;letter-spacing:.08em;padding:5px 7px;border-radius:999px}
+.authRoleBadge.student{background:#eef4ff;color:#1d4ed8}.authRoleBadge.teacher{background:#fff3dc;color:#9a5a00}
+.authTeacherBtn,.authLogoutBtn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 10px;font-weight:900;color:#344054}
+.authTeacherBtn{background:#0b1730;color:#fff;border-color:#0b1730}
+.authOverlay{position:fixed;inset:0;background:rgba(8,17,31,.58);backdrop-filter:blur(8px);z-index:1500;display:flex;align-items:center;justify-content:center;padding:18px}
+.authOverlay[hidden]{display:none!important}
+.authModal{width:min(470px,96vw);background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 28px 90px rgba(8,17,31,.28)}
+.authModalHead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.authModalHead h2{font-size:34px;letter-spacing:-.045em;margin:12px 0 5px}.authModalHead p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.authField{display:grid;gap:7px;margin-top:16px}.authField span{font-size:12px;font-weight:900;color:#475467}.authField input{width:100%;border:1px solid #cfd8e5;border-radius:13px;padding:13px 14px;font-size:15px;outline:none}.authField input:focus{border-color:#85a9ef;box-shadow:0 0 0 4px #eef4ff}
+.authError{min-height:19px;margin-top:9px;color:#b42318;font-size:12px;font-weight:800}.authSubmit{width:100%;margin-top:4px}
+.authHelp{display:grid;gap:5px;margin-top:16px;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}.authHelp b{font-size:12px}.authHelp span{font-size:12px;color:#475467}.authHelp small{font-size:11px;color:#98a2b3;margin-top:5px}
+.accountHero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px;background:linear-gradient(145deg,#0a1529,#173d85);color:#fff;border-radius:24px;box-shadow:var(--shadow)}.accountHero h3{font-size:28px;letter-spacing:-.045em;margin:7px 0}.accountHero p{margin:0;color:#bfd0e9;line-height:1.55}.accountResults{display:grid;gap:10px;margin-top:17px}.accountResultCard{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 19px}.accountResultCard h3{margin:5px 0 2px;font-size:16px}.accountResultCard p{margin:0;color:var(--muted);font-size:12px}.accountResultScore{font-size:28px;font-weight:950;letter-spacing:-.04em}
+.emptyState{padding:22px;border:1px dashed #d3dbe7;border-radius:16px;background:#fbfcfe;color:#667085;font-size:14px;line-height:1.5}
+.teacherSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.teacherSummaryCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.teacherSummaryCard span{display:block;font-size:11px;color:#98a2b3;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.teacherSummaryCard b{display:block;font-size:28px;margin-top:5px;letter-spacing:-.04em}
+.teacherGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.teacherPanel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow2)}.teacherPanelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.teacherPanelHead h3{margin:0;font-size:19px}.teacherPanelHead span{font-size:11px;color:#98a2b3}
+.teacherStudentRow,.teacherResultRow{display:grid;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.teacherStudentRow{grid-template-columns:1fr 74px 82px}.teacherResultRow{grid-template-columns:1fr auto}.teacherStudentRow:first-child,.teacherResultRow:first-child{border-top:0}.teacherStudentRow div,.teacherResultRow div{display:grid;gap:2px}.teacherStudentRow span,.teacherResultRow span{font-size:11px;color:#98a2b3}.teacherStudentRow b,.teacherResultRow b{font-size:13px}
+@media(max-width:820px){.teacherGrid{grid-template-columns:1fr}.teacherSummary{grid-template-columns:1fr 1fr 1fr}.accountHero{align-items:flex-start;flex-direction:column}.headerAction{gap:5px}.authUserMain{max-width:135px}.authUserMain>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:560px){.authLoginBtn{padding:8px 9px;font-size:12px}.authTeacherBtn{display:none}.authLogoutBtn{padding:7px 8px}.authUserMain{padding:6px 8px;max-width:112px}.authRoleBadge{display:none}.teacherSummary{grid-template-columns:1fr}.accountResultCard{align-items:flex-start}.accountResultScore{font-size:23px}}
