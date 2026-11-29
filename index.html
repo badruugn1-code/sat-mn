@@ -16,6 +16,7 @@
     <button data-page="learn" onclick="showPage('learn')">Хичээл</button>
     <button data-page="toolkit" onclick="showPage('toolkit')">Calculator Lab</button>
     <button data-page="mock" onclick="showPage('mock')">Mock SAT</button>
+    <button data-page="packs" onclick="showPage('packs')">Test Packs</button>
     <button data-page="resources" onclick="showPage('resources')">Resources</button>
   </nav>
   <div class="headerAction"><span class="scorePill">0 → 1600</span></div>
@@ -316,6 +317,69 @@
   </div>
 </section>
 
+
+<section id="packs" class="page">
+  <div class="sectionHead">
+    <div>
+      <span class="sectionLabel">Test Archive + Upcoming Prep</span>
+      <h2>Огноогоор нь бэлдэх SAT Test Packs.</h2>
+    </div>
+    <p>Эдгээр нь leaked эсвэл ирээдүйн жинхэнэ асуулт биш. Official SAT blueprint-д тааруулсан original SAT-style practice.</p>
+  </div>
+
+  <div class="packNotice">
+    <div class="packNoticeIcon">!</div>
+    <div>
+      <b>Яг ирэх асуултыг хэн ч урьдчилж мэдэхгүй.</b>
+      <p>Тиймээс pack бүр Reading & Writing + Math-ийн бодит домэйнуудыг хольж, хугацаатай мини тест хэлбэрээр бэлтгэнэ.</p>
+    </div>
+  </div>
+
+  <div class="packGrid">
+    <article class="packCard archive">
+      <div class="packCardTop"><span class="packYear">2025</span><span class="packStatus">ARCHIVE-STYLE</span></div>
+      <h3>2025 Digital SAT Review</h3>
+      <p>Өнгөрсөн жилийн Digital SAT-ийн хэв маягийг давтах balanced mini set.</p>
+      <div class="packMeta"><span>12 questions</span><span>18 min</span><span>6 R&W + 6 Math</span></div>
+      <button class="btn dark" onclick="startPack('archive2025')">2025 Pack эхлэх →</button>
+    </article>
+
+    <article class="packCard featured">
+      <div class="packCardTop"><span class="packYear">DEC 5</span><span class="packStatus live">2026 PREP</span></div>
+      <h3>December 2026 Prep Pack</h3>
+      <p>Dec 5 SAT-д орохоос өмнөх final mixed practice. Registration одоо хаагдсан.</p>
+      <div class="packMeta"><span>12 questions</span><span>18 min</span><span>Balanced</span></div>
+      <button class="btn blue" onclick="startPack('dec2026')">December Pack →</button>
+    </article>
+
+    <article class="packCard">
+      <div class="packCardTop"><span class="packYear">MAR 6</span><span class="packStatus future">2027</span></div>
+      <h3>March 2027 Prep Pack</h3>
+      <p>Spring SAT-д зориулсан mixed set. Regular registration deadline: Feb 19, 2027.</p>
+      <div class="packMeta"><span>12 questions</span><span>18 min</span><span>Balanced</span></div>
+      <button class="btn dark" onclick="startPack('mar2027')">March Pack →</button>
+    </article>
+
+    <article class="packCard">
+      <div class="packCardTop"><span class="packYear">MAY 1</span><span class="packStatus future">2027</span></div>
+      <h3>May 2027 Prep Pack</h3>
+      <p>May SAT-д зориулсан mixed set. Regular registration deadline: Apr 16, 2027.</p>
+      <div class="packMeta"><span>12 questions</span><span>18 min</span><span>Balanced</span></div>
+      <button class="btn dark" onclick="startPack('may2027')">May Pack →</button>
+    </article>
+  </div>
+
+  <section class="section">
+    <div class="sectionHead">
+      <div><span class="sectionLabel">How to use</span><h2>Pack-аа ингэж ашигла.</h2></div>
+    </div>
+    <div class="dayPlan">
+      <div class="dayStep"><small>STEP 1</small><h4>Timer-тай өг</h4><p>Эхний оролдлого дээр explanation харахгүй, тест шиг өг.</p></div>
+      <div class="dayStep"><small>STEP 2</small><h4>Алдаагаа задла</h4><p>Яагаад буруу болсныг explanation-тай нь унш.</p></div>
+      <div class="dayStep"><small>STEP 3</small><h4>Сул domain-оо давт</h4><p>Math эсвэл R&W аль хэсэг дээр алдсанаа lesson руу буцаж нөх.</p></div>
+    </div>
+  </section>
+</section>
 <section id="resources" class="page">
   <div class="sectionHead"><div><span class="sectionLabel">Official Resources</span><h2>Эдгээрийг bookmark хийгээрэй.</h2></div><p>Official practice болон test setup хийхдээ эх сурвалжаа College Board-аас шалга.</p></div>
   <div class="resourceGrid">
@@ -372,7 +436,47 @@
   <button onclick="showPage('home')"><span>⌂</span><b>Нүүр</b></button>
   <button onclick="showPage('learn')"><span>01</span><b>Хичээл</b></button>
   <button onclick="showPage('toolkit')"><span>ƒ</span><b>Calc</b></button>
+  <button onclick="showPage('packs')"><span>▦</span><b>Packs</b></button>
   <button onclick="showPage('mock')"><span>▶</span><b>Mock</b></button>
-</nav>\n<script src="app.js"></script>
+</nav>\n
+<div class="packRunner" id="packRunner">
+  <div class="packRunnerTop">
+    <div><b id="packTitle">SAT Test Pack</b><span id="packSub">Question 1 of 12</span></div>
+    <div class="packRunnerActions"><span class="packTimer" id="packTimer">18:00</span><button class="iconBtn" onclick="exitPack()">Exit</button></div>
+  </div>
+  <div class="packRunnerBody">
+    <div class="packQuestionCard">
+      <div class="packQuestionMeta"><span id="packSection">Reading & Writing</span><span id="packDomain">Craft & Structure</span></div>
+      <div class="passage" id="packPassage"></div>
+      <div class="questionPrompt" id="packPrompt"></div>
+      <div class="answers" id="packAnswers"></div>
+      <div class="spr hidden" id="packSpr"><input id="packSprInput" placeholder="Enter answer" oninput="savePackSpr()"></div>
+      <div class="packExplanation hidden" id="packExplanation"></div>
+    </div>
+  </div>
+  <div class="packRunnerBottom">
+    <button class="navBtn prev" onclick="prevPackQuestion()">← Back</button>
+    <span class="small" id="packProgress">0 / 12 answered</span>
+    <button class="navBtn next" onclick="nextPackQuestion()">Next →</button>
+  </div>
+</div>
+
+<div class="overlay" id="packResults">
+  <div class="modal" style="width:min(900px,94vw)">
+    <div class="resultHero">
+      <span class="kicker">TEST PACK RESULT</span>
+      <div class="scoreBig" id="packScore">—</div>
+      <div id="packResultTitle">Practice result</div>
+    </div>
+    <div class="resultGrid">
+      <div class="resultCard"><span class="small">Reading & Writing</span><b id="packRW">—</b><span class="small">correct</span></div>
+      <div class="resultCard"><span class="small">Math</span><b id="packMath">—</b><span class="small">correct</span></div>
+      <div class="resultCard"><span class="small">Accuracy</span><b id="packAccuracy">—</b><span class="small">overall</span></div>
+    </div>
+    <div id="packReviewList" class="packReviewList"></div>
+    <div class="heroActions"><button class="btn light" onclick="closePackResults()">Packs руу буцах</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
 </body>
 </html>
