@@ -271,3 +271,143 @@ document.addEventListener('DOMContentLoaded',()=>{
   const notes=$('notesArea');if(notes){notes.value=localStorage.getItem('sat_notes')||'';notes.addEventListener('input',()=>localStorage.setItem('sat_notes',notes.value));}
   updateProgress();plotGraph('graphCanvas','graphExpr');plotGraph('examGraphCanvas','examGraphExpr');
 });
+
+
+// ---------- Date-based SAT Test Packs ----------
+const packData={
+  archive2025:{
+    title:'2025 Digital SAT Review',
+    subtitle:'Archive-style practice • 12 questions • 18 minutes',
+    questions:[
+      {s:'R&W',d:'Craft & Structure',p:'The researcher called the result “tentative,” explaining that more data would be needed before drawing a firm conclusion.',q:'As used in the text, “tentative” most nearly means:',c:['final','uncertain','obvious','unrelated'],a:1,e:'“Tentative” means not yet certain or final.'},
+      {s:'R&W',d:'Information & Ideas',p:'A school extended library hours from 6 p.m. to 9 p.m. During the next month, evening attendance increased by 42 percent.',q:'Which conclusion is best supported?',c:['Longer hours may have increased evening library use.','All students prefer studying at night.','The library reduced its services.','Attendance fell after the change.'],a:0,e:'The evidence directly connects longer hours with higher evening attendance.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The experiment was inexpensive ____ it produced useful results.',q:'Which choice correctly completes the sentence?',c:['but','but,','; but',': but'],a:0,e:'A coordinating conjunction can join the two ideas here without extra punctuation in this structure.'},
+      {s:'R&W',d:'Expression of Ideas',p:'The first design was durable but heavy. The second used a lighter material and kept the same strength.',q:'Which transition best begins the second sentence?',c:['For example,','In contrast,','As a result,','Similarly,'],a:1,e:'The second design contrasts with the first by being lighter.'},
+      {s:'R&W',d:'Information & Ideas',p:'Plants grown under blue light averaged 18 cm in height, while plants under red light averaged 14 cm.',q:'Which statement is supported by the data?',c:['The blue-light group was taller on average.','Red light prevented all growth.','Both groups had identical heights.','Blue light doubled plant height.'],a:0,e:'18 cm is greater than 14 cm; the other claims go beyond the data.'},
+      {s:'R&W',d:'Craft & Structure',p:'The author describes the old theater as “a memory preserved in brick and velvet.”',q:'What is the main effect of this phrase?',c:['It emphasizes the theater’s historical character.','It proves the theater is unsafe.','It gives exact construction costs.','It shows the theater is new.'],a:0,e:'The metaphor highlights history and preservation.'},
+      {s:'Math',d:'Algebra',q:'If 4x + 7 = 31, what is x?',c:['4','5','6','7'],a:2,e:'4x=24, so x=6.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A jacket priced at $80 is discounted by 25%. What is the sale price?',c:['$20','$55','$60','$65'],a:2,e:'25% of 80 is 20, so 80−20=60.'},
+      {s:'Math',d:'Advanced Math',q:'What are the solutions to x² − 7x + 12 = 0?',c:['3 and 4','−3 and −4','2 and 6','1 and 12'],a:0,e:'x²−7x+12=(x−3)(x−4).'},
+      {s:'Math',d:'Geometry',q:'A circle has radius 5. What is its area?',c:['10π','20π','25π','50π'],a:2,e:'Area = πr² = 25π.'},
+      {s:'Math',d:'Algebra',q:'For y = 3x + 2, what is y when x = 4?',c:['10','12','14','16'],a:2,e:'3(4)+2=14.'},
+      {s:'Math',d:'Algebra',q:'Solve 6x = 54. Enter x.',t:'spr',at:'9',e:'Divide both sides by 6: x=9.'}
+    ]
+  },
+  dec2026:{
+    title:'December 5, 2026 Prep Pack',
+    subtitle:'Final mixed practice • 12 questions • 18 minutes',
+    questions:[
+      {s:'R&W',d:'Standard English Conventions',p:'The scientist reviewed the data twice ____ she wanted to confirm the pattern.',q:'Which choice best completes the sentence?',c:['because','however','therefore,','for example,'],a:0,e:'“Because” correctly gives the reason for reviewing the data.'},
+      {s:'R&W',d:'Craft & Structure',p:'The new policy was described as “pragmatic” because it focused on solutions that could be implemented immediately.',q:'“Pragmatic” most nearly means:',c:['theoretical','practical','temporary','controversial'],a:1,e:'Pragmatic means practical and focused on workable solutions.'},
+      {s:'R&W',d:'Expression of Ideas',p:'The city added protected bike lanes. ____ bicycle commuting increased the following year.',q:'Which transition best fits?',c:['As a result,','In contrast,','For instance,','Meanwhile,'],a:0,e:'The second sentence describes a possible result of the first.'},
+      {s:'R&W',d:'Information & Ideas',p:'A survey found that 68% of respondents preferred digital tickets, 21% preferred paper tickets, and 11% had no preference.',q:'Which claim is supported?',c:['A majority preferred digital tickets.','Paper tickets were the majority choice.','No option received more than half.','Exactly half preferred digital tickets.'],a:0,e:'68% is more than half.'},
+      {s:'R&W',d:'Standard English Conventions',p:'The museum’s newest exhibit includes paintings, photographs ____ sculptures.',q:'Which choice completes the list?',c:['and','and,','; and',': and'],a:0,e:'A simple series uses “and” before the final item.'},
+      {s:'R&W',d:'Information & Ideas',p:'In a study, students who used spaced review remembered more vocabulary after two weeks than students who studied all words in one session.',q:'Which inference is most reasonable?',c:['Spaced review may improve long-term retention.','One-session study always fails.','Vocabulary cannot be learned quickly.','All students studied for equal time.'],a:0,e:'The data supports a cautious claim that spaced review may help retention.'},
+      {s:'Math',d:'Algebra',q:'If 5x − 8 = 27, what is x?',c:['5','6','7','8'],a:2,e:'5x=35, so x=7.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A quantity increases from 120 to 150. What is the percent increase?',c:['20%','25%','30%','35%'],a:1,e:'Increase is 30; 30/120=0.25=25%.'},
+      {s:'Math',d:'Advanced Math',q:'Which expression is equivalent to x² + 8x + 16?',c:['(x+4)²','(x−4)²','(x+8)(x+2)','x(x+16)'],a:0,e:'x²+8x+16 is a perfect square: (x+4)².'},
+      {s:'Math',d:'Geometry',q:'A right triangle has legs 6 and 8. What is the hypotenuse?',c:['9','10','12','14'],a:1,e:'6²+8²=36+64=100, so hypotenuse=10.'},
+      {s:'Math',d:'Algebra',q:'The line y = −2x + 9 has what slope?',c:['−2','2','9','−9'],a:0,e:'In y=mx+b, m is the slope. Here m=−2.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A store sells 3 notebooks for $12. At the same rate, how much do 8 notebooks cost?',t:'spr',at:'32',e:'Each notebook costs $4, so 8 cost $32.'}
+    ]
+  },
+  mar2027:{
+    title:'March 6, 2027 Prep Pack',
+    subtitle:'Spring mixed practice • 12 questions • 18 minutes',
+    questions:[
+      {s:'R&W',d:'Information & Ideas',p:'Researchers observed that a bird species began nesting earlier in years with warmer spring temperatures.',q:'Which conclusion is best supported?',c:['Warmer springs may be associated with earlier nesting.','All birds nest at the same time.','Temperature is the only factor affecting nesting.','Cold weather causes extinction.'],a:0,e:'The evidence supports an association, not a stronger causal claim.'},
+      {s:'R&W',d:'Craft & Structure',p:'The critic described the novel’s ending as “ambiguous.”',q:'“Ambiguous” most nearly means:',c:['unclear or open to more than one interpretation','completely predictable','historically accurate','humorous'],a:0,e:'Ambiguous means unclear or having multiple possible meanings.'},
+      {s:'R&W',d:'Expression of Ideas',p:'The first trial produced inconsistent results. ____ the researchers revised the procedure before the second trial.',q:'Which transition best fits?',c:['Consequently,','Likewise,','Nevertheless,','For example,'],a:0,e:'Revising the procedure is a consequence of inconsistent results.'},
+      {s:'R&W',d:'Standard English Conventions',p:'After finishing the survey ____ the team analyzed the responses.',q:'Which punctuation is correct?',c:['survey,','survey;','survey:','survey'],a:0,e:'An introductory phrase is followed by a comma.'},
+      {s:'R&W',d:'Information & Ideas',p:'A chart shows monthly water use dropping from 9,000 liters in June to 6,300 liters in September.',q:'Which statement accurately describes the trend?',c:['Water use decreased over the period.','Water use increased every month.','Water use stayed constant.','September use was greater than June use.'],a:0,e:'The values decrease from 9,000 to 6,300.'},
+      {s:'R&W',d:'Craft & Structure',p:'The author includes a quote from a climate scientist after presenting temperature data.',q:'What is the most likely purpose of the quotation?',c:['To provide expert interpretation','To introduce an unrelated story','To contradict all earlier data','To give a fictional example'],a:0,e:'An expert quote commonly adds interpretation or authority.'},
+      {s:'Math',d:'Algebra',q:'If 3(x + 4) = 27, what is x?',c:['3','5','7','9'],a:1,e:'x+4=9, so x=5.'},
+      {s:'Math',d:'Advanced Math',q:'For f(x)=x²−4x+1, what is f(3)?',c:['−2','−1','1','4'],a:0,e:'9−12+1=−2.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'In a class, 18 of 24 students completed a survey. What percent completed it?',c:['60%','70%','75%','80%'],a:2,e:'18/24=0.75=75%.'},
+      {s:'Math',d:'Geometry',q:'A rectangle has length 12 and width 7. What is its area?',c:['19','38','72','84'],a:3,e:'Area=12×7=84.'},
+      {s:'Math',d:'Advanced Math',q:'If x² = 49 and x is positive, what is x?',c:['−7','0','7','49'],a:2,e:'The positive square root of 49 is 7.'},
+      {s:'Math',d:'Algebra',q:'Solve 4x + 5 = 45. Enter x.',t:'spr',at:'10',e:'4x=40, so x=10.'}
+    ]
+  },
+  may2027:{
+    title:'May 1, 2027 Prep Pack',
+    subtitle:'Late-spring mixed practice • 12 questions • 18 minutes',
+    questions:[
+      {s:'R&W',d:'Information & Ideas',p:'A company reduced the weight of its packaging by 15% while shipping the same number of products.',q:'Which claim is supported?',c:['The company used less packaging material per product on average.','The company shipped fewer products.','Packaging weight increased.','The company stopped using packaging.'],a:0,e:'The number of products stayed the same while packaging weight fell.'},
+      {s:'R&W',d:'Expression of Ideas',p:'The device is more energy efficient than the previous model. ____ it has a longer battery life.',q:'Which transition best fits?',c:['Additionally,','In contrast,','Nevertheless,','For example,'],a:0,e:'The second sentence adds another benefit.'},
+      {s:'R&W',d:'Standard English Conventions',p:'Neither the coach nor the players ____ ready to leave.',q:'Which verb is correct?',c:['was','were','is','be'],a:1,e:'With “neither...nor,” the verb agrees with the nearer plural subject “players.”'},
+      {s:'R&W',d:'Craft & Structure',p:'The historian calls the discovery “a turning point” in the field.',q:'What does “turning point” suggest?',c:['A major change in direction or understanding','A minor spelling correction','A literal road intersection','A temporary delay'],a:0,e:'A turning point is an important moment of change.'},
+      {s:'R&W',d:'Information & Ideas',p:'A trial found that seedlings receiving 8 hours of light grew an average of 2 cm more than seedlings receiving 4 hours.',q:'Which finding most directly supports the claim that more light promoted growth?',c:['The 8-hour group grew 2 cm more on average.','The pots were the same size.','The lamps were the same brand.','The 4-hour group used less electricity.'],a:0,e:'The height difference directly addresses growth.'},
+      {s:'R&W',d:'Expression of Ideas',p:'The student wants to emphasize adaptability. Her notes say the species lives in deserts, grasslands, and coastal areas.',q:'Which sentence best uses the notes?',c:['The species occupies several very different habitats, demonstrating its adaptability.','Deserts receive little rain.','Grasslands contain many grasses.','Coastal areas are near oceans.'],a:0,e:'This sentence synthesizes the habitats to support adaptability.'},
+      {s:'Math',d:'Algebra',q:'If y = 4x − 3, what is y when x = 5?',c:['14','17','20','23'],a:1,e:'4(5)−3=17.'},
+      {s:'Math',d:'Advanced Math',q:'What are the zeros of x² − 9?',c:['−9 and 9','−3 and 3','0 and 9','3 only'],a:1,e:'x²−9=(x−3)(x+3).'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A $50 item is increased in price by 12%. What is the new price?',c:['$54','$55','$56','$62'],a:2,e:'12% of 50 is 6, so the new price is 56.'},
+      {s:'Math',d:'Geometry',q:'A circle has diameter 14. What is its radius?',c:['7','14','28','49'],a:0,e:'Radius is half the diameter: 7.'},
+      {s:'Math',d:'Algebra',q:'Two lines are y = x + 4 and y = −x + 10. What is the x-coordinate of their intersection?',c:['2','3','4','7'],a:1,e:'Set x+4=−x+10 → 2x=6 → x=3.'},
+      {s:'Math',d:'Problem-Solving & Data Analysis',q:'A recipe uses 2.5 cups of flour for 5 servings. How many cups are needed for 12 servings?',t:'spr',at:'6',e:'2.5/5=0.5 cup per serving; 12×0.5=6.'}
+    ]
+  }
+};
+
+let packState=null,packTick=null;
+
+function startPack(id){
+  const pack=packData[id];if(!pack)return;
+  packState={id,title:pack.title,questions:pack.questions,index:0,answers:{},time:18*60};
+  $('packTitle').textContent=pack.title;$('packRunner').classList.add('active');document.body.style.overflow='hidden';
+  clearInterval(packTick);updatePackTimer();packTick=setInterval(()=>{packState.time--;updatePackTimer();if(packState.time<=0){finishPack();}},1000);
+  renderPackQuestion();
+}
+function updatePackTimer(){
+  if(!packState)return;
+  $('packTimer').textContent=String(Math.floor(packState.time/60)).padStart(2,'0')+':'+String(packState.time%60).padStart(2,'0');
+}
+function renderPackQuestion(){
+  const q=packState.questions[packState.index];
+  $('packSub').textContent='Question '+(packState.index+1)+' of '+packState.questions.length;
+  $('packSection').textContent=q.s==='R&W'?'Reading & Writing':'Math';$('packDomain').textContent=q.d;
+  $('packPassage').textContent=q.p||'';$('packPassage').classList.toggle('hidden',!q.p);
+  $('packPrompt').textContent=q.q;$('packExplanation').classList.add('hidden');
+  const a=$('packAnswers'),spr=$('packSpr');a.innerHTML='';
+  if(q.t==='spr'){
+    a.classList.add('hidden');spr.classList.remove('hidden');$('packSprInput').value=packState.answers[packState.index]??'';
+  }else{
+    a.classList.remove('hidden');spr.classList.add('hidden');
+    ['A','B','C','D'].forEach((L,i)=>{
+      const b=document.createElement('button');b.className='answer'+(packState.answers[packState.index]===i?' selected':'');
+      b.innerHTML='<span class="letter">'+L+'</span><span>'+q.c[i]+'</span>';
+      b.onclick=()=>{packState.answers[packState.index]=i;renderPackQuestion();};a.appendChild(b);
+    });
+  }
+  const n=Object.values(packState.answers).filter(v=>v!==undefined&&v!=='').length;
+  $('packProgress').textContent=n+' / '+packState.questions.length+' answered';
+}
+function savePackSpr(){packState.answers[packState.index]=$('packSprInput').value.trim();renderPackProgressOnly()}
+function renderPackProgressOnly(){const n=Object.values(packState.answers).filter(v=>v!==undefined&&v!=='').length;$('packProgress').textContent=n+' / '+packState.questions.length+' answered'}
+function prevPackQuestion(){if(packState&&packState.index>0){packState.index--;renderPackQuestion()}}
+function nextPackQuestion(){if(!packState)return;if(packState.index<packState.questions.length-1){packState.index++;renderPackQuestion()}else finishPack()}
+function exitPack(){clearInterval(packTick);$('packRunner').classList.remove('active');document.body.style.overflow='';packState=null}
+function finishPack(){
+  if(!packState)return;clearInterval(packTick);
+  let rwC=0,rwT=0,mC=0,mT=0,correct=0;
+  packState.questions.forEach((q,i)=>{
+    const val=packState.answers[i];const ok=q.t==='spr'?String(val??'').trim()===String(q.at).trim():val===q.a;
+    if(q.s==='R&W'){rwT++;if(ok)rwC++;}else{mT++;if(ok)mC++;}if(ok)correct++;
+  });
+  $('packRunner').classList.remove('active');$('packResults').classList.add('active');
+  $('packScore').textContent=correct+' / '+packState.questions.length;
+  $('packResultTitle').textContent=packState.title;$('packRW').textContent=rwC+' / '+rwT;$('packMath').textContent=mC+' / '+mT;
+  $('packAccuracy').textContent=Math.round(correct/packState.questions.length*100)+'%';
+  const list=$('packReviewList');list.innerHTML='';
+  packState.questions.forEach((q,i)=>{
+    const val=packState.answers[i];const ok=q.t==='spr'?String(val??'').trim()===String(q.at).trim():val===q.a;
+    const d=document.createElement('div');d.className='packReviewItem '+(ok?'correct':'wrong');
+    const correctText=q.t==='spr'?q.at:q.c[q.a];
+    let yours='No answer';
+    if(val!==undefined&&val!=='') yours=q.t==='spr'?String(val):q.c[val];
+    d.innerHTML='<div class="packReviewHead"><b>Q'+(i+1)+' • '+q.d+'</b><span>'+(ok?'✓ Correct':'✕ Review')+'</span></div>'+
+      '<p>'+q.q+'</p><small>Your answer: '+yours+'</small><small>Correct: '+correctText+'</small><div class="packWhy">'+q.e+'</div>';
+    list.appendChild(d);
+  });
+}
+function closePackResults(){$('packResults').classList.remove('active');document.body.style.overflow='';showPage('packs');packState=null}
