@@ -439,7 +439,7 @@
   <button onclick="showPage('packs')"><span>▦</span><b>Packs</b></button>
   <button onclick="showPage('mock')"><span>▶</span><b>Mock</b></button>
 </nav>\n
-<div class="packRunner" id="packRunner">
+<div class="packRunner" id="packRunner" hidden>
   <div class="packRunnerTop">
     <div><b id="packTitle">SAT Test Pack</b><span id="packSub">Question 1 of 12</span></div>
     <div class="packRunnerActions"><span class="packTimer" id="packTimer">18:00</span><button class="iconBtn" onclick="exitPack()">Exit</button></div>
@@ -461,7 +461,7 @@
   </div>
 </div>
 
-<div class="overlay" id="packResults">
+<div class="overlay" id="packResults" hidden>
   <div class="modal" style="width:min(900px,94vw)">
     <div class="resultHero">
       <span class="kicker">TEST PACK RESULT</span>
