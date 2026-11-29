@@ -354,7 +354,7 @@ let packState=null,packTick=null;
 function startPack(id){
   const pack=packData[id];if(!pack)return;
   packState={id,title:pack.title,questions:pack.questions,index:0,answers:{},time:18*60};
-  $('packTitle').textContent=pack.title;$('packRunner').classList.add('active');document.body.style.overflow='hidden';
+  $('packTitle').textContent=pack.title;$('packRunner').hidden=false;$('packRunner').classList.add('active');document.body.style.overflow='hidden';
   clearInterval(packTick);updatePackTimer();packTick=setInterval(()=>{packState.time--;updatePackTimer();if(packState.time<=0){finishPack();}},1000);
   renderPackQuestion();
 }
@@ -386,7 +386,7 @@ function savePackSpr(){packState.answers[packState.index]=$('packSprInput').valu
 function renderPackProgressOnly(){const n=Object.values(packState.answers).filter(v=>v!==undefined&&v!=='').length;$('packProgress').textContent=n+' / '+packState.questions.length+' answered'}
 function prevPackQuestion(){if(packState&&packState.index>0){packState.index--;renderPackQuestion()}}
 function nextPackQuestion(){if(!packState)return;if(packState.index<packState.questions.length-1){packState.index++;renderPackQuestion()}else finishPack()}
-function exitPack(){clearInterval(packTick);$('packRunner').classList.remove('active');document.body.style.overflow='';packState=null}
+function exitPack(){clearInterval(packTick);$('packRunner').classList.remove('active');$('packRunner').hidden=true;document.body.style.overflow='';packState=null}
 function finishPack(){
   if(!packState)return;clearInterval(packTick);
   let rwC=0,rwT=0,mC=0,mT=0,correct=0;
@@ -394,7 +394,7 @@ function finishPack(){
     const val=packState.answers[i];const ok=q.t==='spr'?String(val??'').trim()===String(q.at).trim():val===q.a;
     if(q.s==='R&W'){rwT++;if(ok)rwC++;}else{mT++;if(ok)mC++;}if(ok)correct++;
   });
-  $('packRunner').classList.remove('active');$('packResults').classList.add('active');
+  $('packRunner').classList.remove('active');$('packRunner').hidden=true;$('packResults').hidden=false;$('packResults').classList.add('active');
   $('packScore').textContent=correct+' / '+packState.questions.length;
   $('packResultTitle').textContent=packState.title;$('packRW').textContent=rwC+' / '+rwT;$('packMath').textContent=mC+' / '+mT;
   $('packAccuracy').textContent=Math.round(correct/packState.questions.length*100)+'%';
@@ -410,4 +410,4 @@ function finishPack(){
     list.appendChild(d);
   });
 }
-function closePackResults(){$('packResults').classList.remove('active');document.body.style.overflow='';showPage('packs');packState=null}
+function closePackResults(){$('packResults').classList.remove('active');$('packResults').hidden=true;document.body.style.overflow='';showPage('packs');packState=null}
