@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="Монгол хэл дээр SAT-ийг 0-ээс сурах: SAT Basics, Math, Reading & Writing, Desmos, timed mock test.">
 <title>SAT MASTER Mongolia — 0-ээс SAT хүртэл</title>
-<link rel="stylesheet" href="styles.css?v=20261129-4">
+<link rel="stylesheet" href="styles.css?v=20261129-5">
 </head>
 <body>
 <header class="sitebar">
@@ -441,7 +441,7 @@
 
 <footer class="footer">SAT MASTER Mongolia • Independent learning project • Not affiliated with College Board</footer>
 
-<div class="exam" id="exam">
+<div class="exam" id="exam" hidden>
   <div class="examTop">
     <div class="examBrand">SAT MASTER</div>
     <div class="examCenter"><b id="sectionLabel">Reading & Writing — Module 1</b><span class="small" id="moduleSub">Question 1 of 27</span></div>
@@ -460,9 +460,13 @@
     <aside class="examTools" id="examTools">
       <div class="examToolTabs"><button class="active" data-exam-tool="calc" onclick="showExamTool('calc')">Calculator</button><button data-exam-tool="notes" onclick="showExamTool('notes')">Notes</button></div>
       <div class="examToolPane active" id="examTool-calc">
-        <div class="calcTabs"><button class="active" onclick="examCalcMode('science')">Scientific</button><button onclick="examCalcMode('graph')">Graphing</button></div>
+        <div class="calcTabs"><button class="active" onclick="examCalcMode('science')">Scientific</button><button onclick="examCalcMode('graph')">Desmos Graph</button></div>
         <div id="examScience"><div class="calcDisplay"><div id="examcalcExpr">0</div><div class="calcResult" id="examcalcResult">0</div></div><div class="keypad" id="examKeypad"></div></div>
-        <div class="hidden" id="examGraph"><div class="graphInput"><input id="examGraphExpr" value="y=2*x+3"><button onclick="plotGraph('examGraphCanvas','examGraphExpr')">Plot</button></div><canvas class="graphCanvas" id="examGraphCanvas" width="760" height="430"></canvas></div>
+        <div class="hidden" id="examGraph">
+    <div class="graphInput"><input id="examGraphExpr" value="y=2*x+3"><button onclick="plotGraph('examGraphCanvas','examGraphExpr')">Plot</button></div>
+    <canvas class="graphCanvas" id="examGraphCanvas" width="760" height="430"></canvas>
+    <a class="btn blue desmosOfficialBtn" target="_blank" rel="noopener" href="https://www.desmos.com/testing">Official Desmos Testing ↗</a>
+  </div>
       </div>
       <div class="examToolPane" id="examTool-notes"><textarea class="noteArea" id="notesArea" placeholder="Scratch notes..."></textarea></div>
     </aside>
@@ -470,13 +474,13 @@
   <div class="examBottom"><button class="navBtn prev" onclick="prevQuestion()">← Back</button><span class="small" id="answeredCount">0 answered</span><button class="navBtn next" onclick="nextQuestion()">Next →</button></div>
 </div>
 
-<div class="overlay" id="navigator"><div class="modal"><div class="modalHead"><div><b>Questions</b><div class="small">Blue = answered • orange outline = marked</div></div><button class="iconBtn" onclick="toggleNavigator()">Close</button></div><div class="navGrid" id="navGrid"></div><div class="heroActions" style="justify-content:flex-end"><button class="btn dark" onclick="openReview()">Review module</button></div></div></div>
+<div class="overlay" id="navigator" hidden><div class="modal"><div class="modalHead"><div><b>Questions</b><div class="small">Blue = answered • orange outline = marked</div></div><button class="iconBtn" onclick="toggleNavigator()">Close</button></div><div class="navGrid" id="navGrid"></div><div class="heroActions" style="justify-content:flex-end"><button class="btn dark" onclick="openReview()">Review module</button></div></div></div>
 
-<div class="overlay" id="review"><div class="modal"><h2>Review your answers</h2><p class="small">Submit хийсний дараа энэ module руу буцахгүй.</p><div class="reviewGrid" id="reviewGrid"></div><div class="heroActions"><button class="btn light" onclick="closeReview()">Return</button><button class="btn dark" onclick="submitModule()">Submit module →</button></div></div></div>
+<div class="overlay" id="review" hidden><div class="modal"><h2>Review your answers</h2><p class="small">Submit хийсний дараа энэ module руу буцахгүй.</p><div class="reviewGrid" id="reviewGrid"></div><div class="heroActions"><button class="btn light" onclick="closeReview()">Return</button><button class="btn dark" onclick="submitModule()">Submit module →</button></div></div></div>
 
-<div class="overlay" id="breakScreen"><div class="modal" style="text-align:center;max-width:640px"><span class="lessonChip">BREAK</span><h2 style="font-size:40px;margin-bottom:7px">Reading & Writing complete.</h2><p class="lessonLead">Official SAT дээр энд 10 минутын break байна. Simulator дээр бэлэн болмогц Math руу ор.</p><button class="btn blue" onclick="continueMath()">Continue to Math →</button></div></div>
+<div class="overlay" id="breakScreen" hidden><div class="modal" style="text-align:center;max-width:640px"><span class="lessonChip">BREAK</span><h2 style="font-size:40px;margin-bottom:7px">Reading & Writing complete.</h2><p class="lessonLead">Official SAT дээр энд 10 минутын break байна. Simulator дээр бэлэн болмогц Math руу ор.</p><button class="btn blue" onclick="continueMath()">Continue to Math →</button></div></div>
 
-<div class="overlay" id="results"><div class="modal" style="width:min(900px,94vw)"><div class="resultHero"><span class="kicker">PRACTICE ESTIMATE</span><div class="scoreBig" id="totalScore">—</div><div>Estimated SAT-style practice score</div></div><div class="resultGrid"><div class="resultCard"><span class="small">Reading & Writing</span><b id="rwScore">—</b><span class="small" id="rwRaw"></span></div><div class="resultCard"><span class="small">Math</span><b id="mathScore">—</b><span class="small" id="mathRaw"></span></div><div class="resultCard"><span class="small">Accuracy</span><b id="accuracy">—</b><span class="small">This practice set</span></div></div><p class="disclaimer">Real SAT scoring is adaptive and not a simple percent-to-score conversion. Use this only to track practice progress.</p><button class="btn dark" onclick="finishHome()">Dashboard руу буцах</button></div></div>
+<div class="overlay resultOverlay" id="results" hidden><div class="modal resultModal" style="width:min(900px,94vw)"><div class="modalHead resultModalHead"><div><b>Mock SAT Result</b><div class="small">Practice summary</div></div><button class="iconBtn" onclick="finishHome()">✕ Close</button></div><div class="resultHero"><span class="kicker">PRACTICE ESTIMATE</span><div class="scoreBig" id="totalScore">—</div><div>Estimated SAT-style practice score</div></div><div class="resultGrid"><div class="resultCard"><span class="small">Reading & Writing</span><b id="rwScore">—</b><span class="small" id="rwRaw"></span></div><div class="resultCard"><span class="small">Math</span><b id="mathScore">—</b><span class="small" id="mathRaw"></span></div><div class="resultCard"><span class="small">Accuracy</span><b id="accuracy">—</b><span class="small">This practice set</span></div></div><p class="disclaimer">Real SAT scoring is adaptive and not a simple percent-to-score conversion. Use this only to track practice progress.</p><button class="btn dark" onclick="finishHome()">Dashboard руу буцах</button></div></div>
 
 
 <nav class="mobileBottom" aria-label="Mobile navigation">
@@ -489,7 +493,7 @@
 <div class="packRunner" id="packRunner" hidden>
   <div class="packRunnerTop">
     <div><b id="packTitle">SAT Test Pack</b><span id="packSub">Question 1 of 12</span></div>
-    <div class="packRunnerActions"><span class="packTimer" id="packTimer">18:00</span><button class="iconBtn" onclick="exitPack()">Exit</button></div>
+    <div class="packRunnerActions"><button class="iconBtn" onclick="togglePackDesmos()">Desmos</button><span class="packTimer" id="packTimer">18:00</span><button class="iconBtn" onclick="exitPack()">Exit</button></div>
   </div>
   <div class="packRunnerBody">
     <div class="packQuestionCard">
@@ -501,6 +505,13 @@
       <div class="packExplanation hidden" id="packExplanation"></div>
     </div>
   </div>
+  <aside class="packDesmosPanel" id="packDesmosPanel" hidden>
+    <div class="packDesmosHead"><div><b>Desmos / Graphing</b><span class="small">Math бодлогод ашигла</span></div><button class="iconBtn" onclick="togglePackDesmos()">✕</button></div>
+    <div class="graphInput"><input id="packGraphExpr" value="y=2*x+3"><button onclick="plotGraph('packGraphCanvas','packGraphExpr')">Plot</button></div>
+    <canvas class="graphCanvas" id="packGraphCanvas" width="760" height="430"></canvas>
+    <div class="desmosTips"><b>Quick examples</b><span>y=2*x+3</span><span>y=x^2-5*x+6</span><span>y=sqrt(x)</span></div>
+    <a class="btn blue desmosOfficialBtn" target="_blank" rel="noopener" href="https://www.desmos.com/testing">Official Desmos Testing ↗</a>
+  </aside>
   <div class="packRunnerBottom">
     <button class="navBtn prev" onclick="prevPackQuestion()">← Back</button>
     <span class="small" id="packProgress">0 / 12 answered</span>
@@ -508,8 +519,9 @@
   </div>
 </div>
 
-<div class="overlay" id="packResults" hidden>
-  <div class="modal" style="width:min(900px,94vw)">
+<div class="overlay resultOverlay" id="packResults" hidden>
+  <div class="modal resultModal" style="width:min(900px,94vw)">
+    <div class="modalHead resultModalHead"><div><b>Test Pack Result</b><div class="small">Score + explanations</div></div><button class="iconBtn" onclick="closePackResults()">✕ Close</button></div>
     <div class="resultHero">
       <span class="kicker">TEST PACK RESULT</span>
       <div class="scoreBig" id="packScore">—</div>
@@ -524,6 +536,6 @@
     <div class="heroActions"><button class="btn light" onclick="closePackResults()">Packs руу буцах</button></div>
   </div>
 </div>
-<script src="app.js?v=20261129-4"></script>
+<script src="app.js?v=20261129-5"></script>
 </body>
 </html>
