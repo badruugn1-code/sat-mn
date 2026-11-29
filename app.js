@@ -267,7 +267,7 @@ function examCalcMode(tab){
 
 document.addEventListener('DOMContentLoaded',()=>{
   buildKeypad('keypad');
-  buildKeypad('examKeypad');
+  buildKeypad('examKeypad','exam');
   const notes=$('notesArea');if(notes){notes.value=localStorage.getItem('sat_notes')||'';notes.addEventListener('input',()=>localStorage.setItem('sat_notes',notes.value));}
   updateProgress();plotGraph('graphCanvas','graphExpr');plotGraph('examGraphCanvas','examGraphExpr');
 });
